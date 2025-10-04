@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Add Projects{% endblock %}
+
+{% block content %}
+<h2>Step 3: Add Projects</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Project Name:</label>
+    <input type="text" name="name" required><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description" required></textarea><br><br>
+
+    <label>Technology Used:</label>
+    <input type="text" name="technology_used" required><br><br>
+
+    <button type="submit">Add Project</button>
+</form>
+
+<hr>
+
+<h3>Existing Projects:</h3>
+<ul>
+    {% for project in projects %}
+        <li><strong>{{ project.name }}</strong> - {{ project.technology_used }}<br>
+            {{project.description}}
+        </li>
+    {% empty %}
+        <li>No projects added yet</li>
+    {% endfor %}
+</ul>
+
+<br>
+{% if resume_id %}
+    <a href="{% url 'resume_view' resume_id %}">View Resume</a>
+{% else %}
+    <p>No resume available. <a href="{% url 'builder' %}">Create one</a></p>
+{% endif %}
+
+
+{% endblock %}

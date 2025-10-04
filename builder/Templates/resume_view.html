@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ resume.name }}'s Resume{% endblock %}
+
+{% block content %}
+<h2>{{ resume.name }}'s Resume</h2>
+
+<div class="section">
+    {% if resume.age %}<p><strong>Age:</strong> {{ resume.age }}</p>{% endif %}
+    {% if resume.email %}<p><strong>Email:</strong> {{ resume.email }}</p>{% endif %}
+    {% if resume.phone %}<p><strong>Phone:</strong> {{ resume.phone }}</p>{% endif %}
+    {% if resume.address %}<p><strong>Address:</strong> {{ resume.address }}</p>{% endif %}
+    {% if resume.about %}<p><strong>About:</strong> {{ resume.about }}</p>{% endif %}
+</div>
+
+{% if resume.skills.exists %}
+<div class="section">
+    <h3>Skills</h3>
+    <ul>
+        {% for skill in resume.skills.all %}
+            <li>{{ skill.name }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if resume.projects.exists %}
+<div class="section">
+    <h3>Projects</h3>
+    <ul>
+        {% for project in resume.projects.all %}
+            <li><strong>{{ project.name }}</strong> - {{ project.technology_used }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if resume.experience %}
+<div class="section">
+    <h3>Experience</h3>
+    <p>{{ resume.experience }}</p>
+</div>
+{% endif %}
+
+{% if resume.education %}
+<div class="section">
+    <h3>Education</h3>
+    <p>{{ resume.education }}</p>
+</div>
+{% endif %}
+
+<a href="{% url 'resume_pdf' resume.id %}">
+    <button>Download PDF</button>
+</a>
+{% endblock %}

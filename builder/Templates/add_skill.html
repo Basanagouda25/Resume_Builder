@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Add Skills{% endblock %}
+
+{% block content %}
+<h2>Step 2: Add Skills</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Enter a skill:</label>
+    <input type="text" name="name" placeholder="e.g., Python, Django" required>
+    <button type="submit">Add Skill</button>
+</form>
+
+<hr>
+
+<h3>Existing Skills:</h3>
+<ul>
+    {% for skill in skills %}
+        <li>{{ skill.name }}</li>
+    {% empty %}
+        <li>No skills added yet</li>
+    {% endfor %}
+</ul>
+
+<br>
+<a href="{% url 'add_project' %}">
+    <button type="button">Next: Add Projects</button>
+</a>
+{% endblock %}
